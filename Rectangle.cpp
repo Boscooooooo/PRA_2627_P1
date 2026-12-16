@@ -51,7 +51,7 @@ Rectangle& Rectangle::operator=(const Rectangle &r) {
 
 Point2D Rectangle::get_vertex(int ind) const {
 	if (ind < 0 || ind >= N_vertices){
-		throw std::invalid_argument("vertices invalidos");
+		throw std::out_of_range("vertices invalidos");
 	}
 	return vs[ind];	
 }
