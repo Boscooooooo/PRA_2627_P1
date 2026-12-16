@@ -1,11 +1,4 @@
-# Uso: make bin/testNode   (y después ./bin/testNode)
-# "make" a secas compila todos los tests: necesita tener ya todos los .cpp.
-
-.PHONY: all clean
-
 all: bin/testListArray bin/testNode bin/testListLinked bin/testPoint2D bin/testCircle bin/testRectangle bin/testSquare bin/testDrawing
-
-# ---------- Parte 1: listas ----------
 
 bin/testListArray: testListArray.cpp ListArray.h List.h
 	mkdir -p bin
@@ -18,8 +11,6 @@ bin/testNode: testNode.cpp Node.h
 bin/testListLinked: testListLinked.cpp ListLinked.h List.h Node.h
 	mkdir -p bin
 	g++ -o bin/testListLinked testListLinked.cpp
-
-# ---------- Parte 2: figuras (.o) ----------
 
 Point2D.o: Point2D.cpp Point2D.h
 	g++ -c Point2D.cpp
@@ -38,8 +29,6 @@ Square.o: Square.cpp Square.h Rectangle.h Shape.h Point2D.h
 
 Drawing.o: Drawing.cpp Drawing.h List.h ListArray.h ListLinked.h Node.h Circle.h Square.h Rectangle.h Shape.h Point2D.h
 	g++ -c Drawing.cpp
-
-# ---------- Parte 2: figuras (tests) ----------
 
 bin/testPoint2D: testPoint2D.cpp Point2D.o
 	mkdir -p bin
