@@ -32,11 +32,11 @@ void Circle::set_radius(double r) {
 }
 
 double Circle::area() const {
-	return 2 * 3.141592 * radius * radius;
+	return 3.141592 * radius * radius;
 }
 
 double Circle::perimeter() const {
-	return 2 * 3.141592 * radius * radius;
+	return 2 * 3.141592 * radius;
 }
 
 void Circle::translate(double incX, double incY) {
