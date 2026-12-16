@@ -1,0 +1,70 @@
+# Uso: make bin/testNode   (y después ./bin/testNode)
+# "make" a secas compila todos los tests: necesita tener ya todos los .cpp.
+
+.PHONY: all clean
+
+all: bin/testListArray bin/testNode bin/testListLinked bin/testPoint2D bin/testCircle bin/testRectangle bin/testSquare bin/testDrawing
+
+# ---------- Parte 1: listas ----------
+
+bin/testListArray: testListArray.cpp ListArray.h List.h
+	mkdir -p bin
+	g++ -o bin/testListArray testListArray.cpp
+
+bin/testNode: testNode.cpp Node.h
+	mkdir -p bin
+	g++ -o bin/testNode testNode.cpp
+
+bin/testListLinked: testListLinked.cpp ListLinked.h List.h Node.h
+	mkdir -p bin
+	g++ -o bin/testListLinked testListLinked.cpp
+
+# ---------- Parte 2: figuras (.o) ----------
+
+Point2D.o: Point2D.cpp Point2D.h
+	g++ -c Point2D.cpp
+
+Shape.o: Shape.cpp Shape.h Point2D.h
+	g++ -c Shape.cpp
+
+Circle.o: Circle.cpp Circle.h Shape.h Point2D.h
+	g++ -c Circle.cpp
+
+Rectangle.o: Rectangle.cpp Rectangle.h Shape.h Point2D.h
+	g++ -c Rectangle.cpp
+
+Square.o: Square.cpp Square.h Rectangle.h Shape.h Point2D.h
+	g++ -c Square.cpp
+
+Drawing.o: Drawing.cpp Drawing.h List.h ListArray.h ListLinked.h Node.h Circle.h Square.h Rectangle.h Shape.h Point2D.h
+	g++ -c Drawing.cpp
+
+# ---------- Parte 2: figuras (tests) ----------
+
+bin/testPoint2D: testPoint2D.cpp Point2D.o
+	mkdir -p bin
+	g++ -c testPoint2D.cpp
+	g++ -o bin/testPoint2D testPoint2D.o Point2D.o
+
+bin/testCircle: testCircle.cpp Circle.o Shape.o Point2D.o
+	mkdir -p bin
+	g++ -c testCircle.cpp
+	g++ -o bin/testCircle testCircle.o Circle.o Shape.o Point2D.o
+
+bin/testRectangle: testRectangle.cpp Rectangle.o Shape.o Point2D.o
+	mkdir -p bin
+	g++ -c testRectangle.cpp
+	g++ -o bin/testRectangle testRectangle.o Rectangle.o Shape.o Point2D.o
+
+bin/testSquare: testSquare.cpp Square.o Rectangle.o Shape.o Point2D.o
+	mkdir -p bin
+	g++ -c testSquare.cpp
+	g++ -o bin/testSquare testSquare.o Square.o Rectangle.o Shape.o Point2D.o
+
+bin/testDrawing: testDrawing.cpp Drawing.o Square.o Rectangle.o Circle.o Shape.o Point2D.o
+	mkdir -p bin
+	g++ -c testDrawing.cpp
+	g++ -o bin/testDrawing testDrawing.o Drawing.o Square.o Rectangle.o Circle.o Shape.o Point2D.o
+
+clean:
+	rm -rf *.o *.gch *.pch bin
